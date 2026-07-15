@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "CRUD ALUMNO Docker",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Estado MySQL",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health/database"
+      }
+    },
+    {
+      "name": "Listar",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/alumnos"
+      }
+    },
+    {
+      "name": "Buscar",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/alumnos/1"
+      }
+    },
+    {
+      "name": "Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom_alumno\": \"Carlos Ramírez\",\n  \"edad_alumno\": 21,\n  \"correo_alumno\": \"carlos@example.com\"\n}"
+        },
+        "url": "{{baseUrl}}/api/alumnos"
+      }
+    },
+    {
+      "name": "Actualizar",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom_alumno\": \"Carlos Ramírez Actualizado\",\n  \"edad_alumno\": 22,\n  \"correo_alumno\": \"carlos.actualizado@example.com\"\n}"
+        },
+        "url": "{{baseUrl}}/api/alumnos/4"
+      }
+    },
+    {
+      "name": "Eliminar",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/alumnos/4"
+      }
+    }
+  ]
+}
